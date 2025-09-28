@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story App</title>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#4300FF" />
+    
+    <!-- Favicon using emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>" />
+    
+    <link rel="stylesheet" href="src/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <h2>
+          <a href="/">Story App</a>
+        </h2>
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" tabindex="0"><i class="fa fa-bars"></i></button>
+        <ul>
+          <li id="storiesNavLink" class="hidden-auth">
+            <a href="#/stories" id="storiesLink"
+              ><i class="fa-solid fa-list"></i> Daftar Cerita</a
+            >
+          </li>
+          <li id="addStoryNavLink" class="hidden-auth">
+            <a href="#/add" id="addStoryLink"
+              ><i class="fa-solid fa-plus"></i> Tambah Cerita</a
+            >
+          </li>
+          <li id="offlineNavLink" class="hidden-auth">
+            <a href="#/offline" id="offlineLink"
+              ><i class="fa-solid fa-cloud"></i> Offline</a
+            >
+          </li>
+          <li id="pushSubNavLink">
+            <button id="pushSubButton" aria-label="Aktifkan Notifikasi">
+              <span>Aktifkan Notifikasi</span>
+            </button>
+          </li>
+          <li id="loginNavLink" class="auth-link">
+            <a href="#/login" id="loginLink"
+              ><i class="fa-solid fa-right-to-bracket"></i> Login</a
+            >
+          </li>
+          <li id="registerNavLink" class="auth-link">
+            <a href="#/register" id="registerLink"
+              ><i class="fa-solid fa-user-plus"></i> Register</a
+            >
+          </li>
+          <li id="logoutNavLink" class="auth-link hidden">
+            <button id="logoutButton">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+      <section id="storyListPage" class="page hidden">
+        <h2>Daftar Cerita</h2>
+        <div id="storyList" class="story-grid"></div>
+        <div id="mapContainer" class="map-section"></div>
+      </section>
+
+      <section id="loginPage" class="page hidden">
+        <h2 style="text-align:center">Login</h2>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" name="email" required placeholder="Masukkan email" />
+          </div>
+          <div class="form-group">
+            <label for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" name="password" required placeholder="Masukkan password" />
+          </div>
+          <button type="submit">Login</button>
+          <p class="form-message">
+            Belum punya akun? <a href="#/register">Register di sini</a>
+          </p>
+        </form>
+      </section>
+
+      <section id="registerPage" class="page hidden">
+        <h2 style="text-align:center">Register</h2>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="registerNameInput">Nama</label>
+            <input type="text" id="registerNameInput" name="name" required placeholder="Masukkan Nama" />
+          </div>
+          <div class="form-group">
+            <label for="registerEmailInput">Email</label>
+            <input type="email" id="registerEmailInput" name="email" required placeholder="Masukkan Email" />
+          </div>
+          <div class="form-group">
+            <label for="registerPasswordInput">Password</label>
+            <input type="password" id="registerPasswordInput" name="password" required minlength="8" placeholder="Minimal 8 karakter" />
+          </div>
+          <button type="submit">Register</button>
+          <p class="form-message">
+            Sudah punya akun? <a href="#/login">Login di sini</a>
+          </p>
+        </form>
+      </section>
+
+      <section id="addStoryPage" class="page hidden">
+        <h2 style="text-align:center">Tambah Cerita Baru</h2>
+        <form id="addStoryForm">
+          <div class="form-group">
+            <label for="descriptionInput">Deskripsi</label>
+            <textarea id="descriptionInput" name="description" required rows="5" placeholder="Tulis deskripsi cerita..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="photoInput">Foto</label>
+            <input type="file" id="photoInput" name="photo" accept="image/*" capture="camera" placeholder="Pilih atau ambil foto" />
+            <video id="cameraStream" autoplay playsinline class="hidden"></video>
+            <canvas id="photoCanvas" class="hidden"></canvas>
+            <button type="button" id="takePhotoBtn" class="hidden">Ambil Foto</button>
+            <img id="previewPhoto" alt="Preview Foto" class="hidden" />
+          </div>
+          <div class="form-group">
+            <label for="latitudeInput">Latitude</label>
+            <input type="text" id="latitudeInput" name="latitude" readonly required placeholder="Klik peta untuk memilih lokasi" />
+          </div>
+          <div class="form-group">
+            <label for="longitudeInput">Longitude</label>
+            <input type="text" id="longitudeInput" name="longitude" readonly required placeholder="Klik peta untuk memilih lokasi" />
+          </div>
+          <div id="addStoryMap" class="map-section-small"></div>
+
+          <button type="submit">Tambah Cerita</button>
+        </form>
+      </section>
+
+      <section id="offlinePage" class="page hidden">
+        <h2>Story Offline</h2>
+        <div id="offlineList" class="story-grid"></div>
+        <button id="clearOfflineBtn">Bersihkan Cache</button>
+      </section>
+
+      <section id="notFoundPage" class="page hidden">
+        <div class="notfound-container" tabindex="0" aria-label="Halaman tidak ditemukan">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin-bottom: 1.5rem;">
+            <circle cx="60" cy="60" r="56" fill="#F4F4F4" stroke="#4300FF" stroke-width="4"/>
+            <ellipse cx="60" cy="80" rx="28" ry="10" fill="#E0E0E0"/>
+            <circle cx="45" cy="55" r="8" fill="#4300FF"/>
+            <circle cx="75" cy="55" r="8" fill="#4300FF"/>
+            <rect x="50" y="70" width="20" height="6" rx="3" fill="#888"/>
+          </svg>
+          <h2>404 - Halaman Tidak Ditemukan</h2>
+          <p>Oops! Halaman yang kamu cari tidak tersedia atau sudah dipindahkan.<br>Silakan cek kembali URL atau kembali ke halaman utama.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Submission Dicoding &copy; 2025</p>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

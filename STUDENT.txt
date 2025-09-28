@@ -1,0 +1,4 @@
+MAP_API_KEY=[REDACTED]
+
+# Project Deploy:
+    - netlify : https://story-map-app-sobahusn.netlify.app/

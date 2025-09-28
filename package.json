@@ -1,0 +1,21 @@
+{
+  "name": "story-map-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:sw": "vite build && cp service-worker.js dist/"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5",
+    "workbox-webpack-plugin": "^7.0.0"
+  },
+  "dependencies": {
+    "idb": "^8.0.3",
+    "leaflet": "^1.9.4",
+    "workbox-window": "^7.3.0"
+  }
+}
